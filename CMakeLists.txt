@@ -23,7 +23,9 @@ include(cmake/Dependencies.cmake)
 include(cmake/CompilerOptions.cmake)
 
 add_library(quiver_core
-  src/distance.cpp)
+  src/distance.cpp
+  src/hnsw_index.cpp
+  src/flat_search.cpp)
 add_library(quiver::core ALIAS quiver_core)
 target_include_directories(quiver_core PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
