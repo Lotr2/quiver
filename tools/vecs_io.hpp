@@ -16,4 +16,4 @@ struct Matrix {
 
 Matrix<float> read_fvecs(const std::string& path, std::size_t limit = 0);
 Matrix<std::int32_t> read_ivecs(const std::string& path, std::size_t limit = 0);
-}
+}  // namespace quiver::tools

@@ -245,5 +245,5 @@ TEST(Hnsw, RejectsInvalidParameters) {
   p.M = 1;
   EXPECT_THROW(HnswIndex{p}, InvalidArgument);
 }
-}
-}
+}  // namespace
+}  // namespace quiver

@@ -30,4 +30,4 @@ class Metrics {
   std::map<std::pair<std::string, int>, std::uint64_t> requests_;
   std::map<std::string, Histogram> latency_;
 };
-}
+}  // namespace quiver

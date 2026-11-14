@@ -60,7 +60,7 @@ QUIVER_TARGET_AVX2 inline float horizontal_sum(__m256 v) noexcept {
   sums = _mm_add_ss(sums, shuf);
   return _mm_cvtss_f32(sums);
 }
-}
+}  // namespace
 
 QUIVER_TARGET_AVX2 float l2_squared_avx2(const float* a, const float* b, std::size_t dim) noexcept {
   __m256 acc0 = _mm256_setzero_ps();
@@ -102,7 +102,7 @@ QUIVER_TARGET_AVX2 float dot_avx2(const float* a, const float* b, std::size_t di
   return sum;
 }
 #endif
-}
+}  // namespace kernels
 
 namespace {
 bool cpu_has_avx2_fma() noexcept {
@@ -157,9 +157,11 @@ const Dispatch& dispatch() noexcept {
   static const Dispatch instance = make_dispatch();
   return instance;
 }
-}
+}  // namespace
 
-SimdLevel detected_simd_level() noexcept { return dispatch().level; }
+SimdLevel detected_simd_level() noexcept {
+  return dispatch().level;
+}
 
 std::string_view to_string(SimdLevel level) noexcept {
   switch (level) {
@@ -208,4 +210,4 @@ Metric metric_from_string(std::string_view name) {
   if (name == "cosine") return Metric::Cosine;
   throw InvalidArgument("unknown metric '" + std::string(name) + "' (expected l2, ip or cosine)");
 }
-}
+}  // namespace quiver

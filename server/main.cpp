@@ -16,7 +16,9 @@
 namespace {
 std::atomic<bool> g_stop_requested{false};
 
-extern "C" void on_signal(int) { g_stop_requested.store(true); }
+extern "C" void on_signal(int) {
+  g_stop_requested.store(true);
+}
 
 struct Options {
   std::string host = "0.0.0.0";
@@ -73,7 +75,7 @@ Options parse_args(int argc, char** argv) {
   if (const char* env = std::getenv("QUIVER_PORT")) o.port = std::atoi(env);
   return o;
 }
-}
+}  // namespace
 
 int main(int argc, char** argv) {
   const Options options = parse_args(argc, argv);
@@ -88,7 +90,8 @@ int main(int argc, char** argv) {
 
   quiver::HttpApi api(*db);
   httplib::Server server;
-  const std::size_t threads = options.threads ? options.threads : std::max(4u, std::thread::hardware_concurrency());
+  const std::size_t threads =
+      options.threads ? options.threads : std::max(4u, std::thread::hardware_concurrency());
   server.new_task_queue = [threads] { return new httplib::ThreadPool(threads); };
   server.set_payload_max_length(256ull << 20);
   server.set_keep_alive_max_count(1000);

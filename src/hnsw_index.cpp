@@ -96,10 +96,9 @@ struct ClosestFirst {
 };
 
 constexpr int kMaxLevel = 32;
-}
+}  // namespace
 
-HnswIndex::HnswIndex(Params params)
-    : params_(params), entry_snapshot_(std::uint64_t{kInvalidNode}) {
+HnswIndex::HnswIndex(Params params) : params_(params), entry_snapshot_(std::uint64_t{kInvalidNode}) {
   if (params_.dim == 0) throw InvalidArgument("dimension must be positive");
   if (params_.dim > 65536) throw InvalidArgument("dimension must be at most 65536");
   if (params_.M < 2 || params_.M > 1024) throw InvalidArgument("M must be between 2 and 1024");
@@ -241,8 +240,8 @@ void HnswIndex::insert_node(node_id id, const float* vector) {
   for (int lc = top; lc > level; --lc) current = greedy_closest(stored, current, lc, nullptr);
 
   for (int lc = std::min(level, top); lc >= 0; --lc) {
-    std::vector<Candidate> candidates = search_layer(stored, current, params_.ef_construction, lc,
-                                                     false, nullptr, nullptr);
+    std::vector<Candidate> candidates =
+        search_layer(stored, current, params_.ef_construction, lc, false, nullptr, nullptr);
     current = candidates.front().id;
     connect(id, lc, select_neighbors(std::move(candidates), max_m_));
   }
@@ -307,8 +306,7 @@ void HnswIndex::connect(node_id id, int level, const std::vector<Candidate>& nei
   }
 }
 
-std::vector<node_id> HnswIndex::add_batch(const float* vectors, std::size_t count,
-                                          std::size_t threads) {
+std::vector<node_id> HnswIndex::add_batch(const float* vectors, std::size_t count, std::size_t threads) {
   std::vector<node_id> ids(count);
   if (count == 0) return ids;
   {
@@ -347,8 +345,7 @@ std::vector<node_id> HnswIndex::add_batch(const float* vectors, std::size_t coun
   return ids;
 }
 
-node_id HnswIndex::greedy_closest(const float* query, node_id entry, int level,
-                                  SearchStats* stats) const {
+node_id HnswIndex::greedy_closest(const float* query, node_id entry, int level, SearchStats* stats) const {
   node_id current = entry;
   float current_distance = distance_(query, vector(current), params_.dim);
   std::vector<std::uint32_t> neighbors(max_m_);
@@ -375,11 +372,9 @@ node_id HnswIndex::greedy_closest(const float* query, node_id entry, int level,
   return current;
 }
 
-std::vector<HnswIndex::Candidate> HnswIndex::search_layer(const float* query, node_id entry,
-                                                          std::size_t ef, int level,
-                                                          bool skip_deleted,
-                                                          const NodeFilter* admit,
-                                                          SearchStats* stats) const {
+std::vector<HnswIndex::Candidate> HnswIndex::search_layer(const float* query, node_id entry, std::size_t ef,
+                                                          int level, bool skip_deleted,
+                                                          const NodeFilter* admit, SearchStats* stats) const {
   auto visited = visited_pool_->acquire(capacity_);
   std::priority_queue<Candidate, std::vector<Candidate>, ClosestFirst> frontier;
   std::priority_queue<Candidate, std::vector<Candidate>, FarthestFirst> results;
@@ -523,10 +518,9 @@ HnswIndex::Info HnswIndex::info() const {
     degree_sum += links0(id)[0];
     upper_bytes += static_cast<std::size_t>(levels_[id]) * (max_m_ + 1) * sizeof(std::uint32_t);
   }
-  info.avg_degree_layer0 =
-      info.size ? static_cast<double>(degree_sum) / static_cast<double>(info.size) : 0.0;
-  info.memory_bytes = capacity_ * params_.dim * sizeof(float) +
-                      links0_.size() * sizeof(std::uint32_t) + upper_bytes + capacity_ * 2;
+  info.avg_degree_layer0 = info.size ? static_cast<double>(degree_sum) / static_cast<double>(info.size) : 0.0;
+  info.memory_bytes = capacity_ * params_.dim * sizeof(float) + links0_.size() * sizeof(std::uint32_t) +
+                      upper_bytes + capacity_ * 2;
   return info;
 }
 
@@ -556,7 +550,7 @@ void read_array(std::istream& in, T* data, std::size_t count) {
     throw CorruptionError("index file is truncated");
   }
 }
-}
+}  // namespace
 
 void HnswIndex::save(std::ostream& out) const {
   std::unique_lock<std::shared_mutex> lock(resize_mutex_);
@@ -654,4 +648,4 @@ std::unique_ptr<HnswIndex> HnswIndex::load(std::istream& in) {
   }
   return index;
 }
-}
+}  // namespace quiver

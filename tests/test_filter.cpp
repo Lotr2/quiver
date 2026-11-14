@@ -52,5 +52,5 @@ TEST(Filter, RejectsUnsupportedSyntax) {
   EXPECT_THROW(Filter::parse(json::parse(R"({"a": [1, 2]})")), InvalidArgument);
   EXPECT_THROW(Filter::parse(json::parse(R"({"a": {"$eq": 1, "$in": [2]}})")), InvalidArgument);
 }
-}
-}
+}  // namespace
+}  // namespace quiver

@@ -77,4 +77,4 @@ std::string Metrics::render(const Database& db) const {
       << memory.str();
   return out.str();
 }
-}
+}  // namespace quiver

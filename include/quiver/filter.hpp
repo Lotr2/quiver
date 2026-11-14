@@ -26,4 +26,4 @@ class Filter {
  private:
   std::vector<Clause> clauses_;
 };
-}
+}  // namespace quiver

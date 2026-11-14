@@ -10,7 +10,7 @@ namespace httplib {
 class Server;
 struct Request;
 struct Response;
-}
+}  // namespace httplib
 
 namespace quiver {
 class HttpApi {
@@ -27,4 +27,4 @@ class HttpApi {
   Database& db_;
   Metrics metrics_;
 };
-}
+}  // namespace quiver

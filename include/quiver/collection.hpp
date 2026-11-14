@@ -134,4 +134,4 @@ class Collection {
   std::uint64_t checkpoint_lsn_ = 0;
   RecoveryStats recovery_;
 };
-}
+}  // namespace quiver

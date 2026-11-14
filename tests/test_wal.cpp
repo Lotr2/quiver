@@ -141,5 +141,5 @@ TEST(Wal, ResetDiscardsEverything) {
   ASSERT_EQ(r.result.records, 1u);
   EXPECT_EQ(r.lsns[0], 3u);
 }
-}
-}
+}  // namespace
+}  // namespace quiver

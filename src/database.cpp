@@ -67,4 +67,4 @@ void Database::checkpoint_all() {
   }
   for (const auto& c : all) c->checkpoint();
 }
-}
+}  // namespace quiver

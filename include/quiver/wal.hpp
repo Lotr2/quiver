@@ -45,4 +45,4 @@ struct WalReplayResult {
 
 WalReplayResult replay_wal(const std::filesystem::path& path,
                            const std::function<void(std::uint64_t lsn, std::string_view payload)>& apply);
-}
+}  // namespace quiver

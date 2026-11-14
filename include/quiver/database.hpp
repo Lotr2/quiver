@@ -29,4 +29,4 @@ class Database {
   mutable std::shared_mutex mutex_;
   std::map<std::string, std::shared_ptr<Collection>> collections_;
 };
-}
+}  // namespace quiver

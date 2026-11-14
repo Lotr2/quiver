@@ -48,4 +48,4 @@ struct Neighbor {
     return a.distance < b.distance || (a.distance == b.distance && a.id < b.id);
   }
 };
-}
+}  // namespace quiver

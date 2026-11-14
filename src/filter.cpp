@@ -71,4 +71,4 @@ bool Filter::matches(const nlohmann::json& metadata) const {
   }
   return true;
 }
-}
+}  // namespace quiver

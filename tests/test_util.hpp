@@ -38,7 +38,8 @@ inline std::vector<float> random_vectors(std::size_t n, std::size_t dim, unsigne
   return v;
 }
 
-inline std::vector<float> clustered_vectors(std::size_t n, std::size_t dim, std::size_t clusters, unsigned seed) {
+inline std::vector<float> clustered_vectors(std::size_t n, std::size_t dim, std::size_t clusters,
+                                            unsigned seed) {
   std::mt19937 rng(seed);
   std::normal_distribution<float> normal;
   std::vector<float> centres(clusters * dim);
@@ -51,4 +52,4 @@ inline std::vector<float> clustered_vectors(std::size_t n, std::size_t dim, std:
   }
   return v;
 }
-}
+}  // namespace quiver::testing

@@ -52,8 +52,7 @@ class HnswIndex {
   std::vector<node_id> add_batch(const float* vectors, std::size_t count, std::size_t threads = 0);
 
   std::vector<Neighbor> search(const float* query, std::size_t k, std::size_t ef,
-                               const NodeFilter* filter = nullptr,
-                               SearchStats* stats = nullptr) const;
+                               const NodeFilter* filter = nullptr, SearchStats* stats = nullptr) const;
 
   std::vector<Neighbor> search_exact(const float* query, std::size_t k,
                                      const std::vector<node_id>& candidates) const;
@@ -91,9 +90,8 @@ class HnswIndex {
 
   node_id greedy_closest(const float* query, node_id entry, int level, SearchStats* stats) const;
 
-  std::vector<Candidate> search_layer(const float* query, node_id entry, std::size_t ef,
-                                      int level, bool skip_deleted, const NodeFilter* admit,
-                                      SearchStats* stats) const;
+  std::vector<Candidate> search_layer(const float* query, node_id entry, std::size_t ef, int level,
+                                      bool skip_deleted, const NodeFilter* admit, SearchStats* stats) const;
 
   std::vector<Candidate> select_neighbors(std::vector<Candidate> candidates, std::size_t m) const;
 
@@ -132,4 +130,4 @@ class HnswIndex {
 
   std::unique_ptr<VisitedPool> visited_pool_;
 };
-}
+}  // namespace quiver
