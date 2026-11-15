@@ -102,6 +102,12 @@ int main(int argc, char** argv) {
     });
   }
 
+  if (!server.bind_to_port(options.host, options.port)) {
+    std::cerr << "quiver: cannot bind " << options.host << ":" << options.port
+              << " (is another process using the port?)\n";
+    return 1;
+  }
+
   std::signal(SIGINT, on_signal);
   std::signal(SIGTERM, on_signal);
   std::thread watcher([&server] {
@@ -113,7 +119,7 @@ int main(int argc, char** argv) {
             << " | data=" << options.data_dir << " | collections=" << db->collection_names().size()
             << "\nlistening on http://" << options.host << ":" << options.port << "\n";
 
-  const bool ok = server.listen(options.host, options.port);
+  server.listen_after_bind();
   g_stop_requested.store(true);
   watcher.join();
 
@@ -122,10 +128,6 @@ int main(int argc, char** argv) {
     db->checkpoint_all();
   } catch (const std::exception& e) {
     std::cerr << "quiver: checkpoint failed: " << e.what() << " (the WAL still has every write)\n";
-    return 1;
-  }
-  if (!ok) {
-    std::cerr << "quiver: could not listen on " << options.host << ":" << options.port << "\n";
     return 1;
   }
   return 0;
